@@ -32,8 +32,8 @@ const columns = [
   ['PDF page', 'page']
 ];
 
-/* Local PDF path. Replace with the verified official URL before deployment. */
-const pdfPath = 'PGM-SelList_R2.pdf';
+// Official Maharashtra CET Cell Round 2 selection-list PDF.
+const pdfPath = "https://medical2026.mahacet.org/NEET-PGM-2026/instructions-downloadFile/PGM-SelList_R2.pdf";
 
 function message(text) {
   output.replaceChildren();
