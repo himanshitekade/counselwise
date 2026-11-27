@@ -5,15 +5,9 @@
   'use strict';
 
   const fields = [
-    'SrNo',
-    'SML',
-    'Cat.',
-    'Code',
-    'Subject',
-    'College',
-    'Quota',
-    'allotment_text'
-  ];
+  'SrNo', 'SML', 'FormNo', 'Cat.', 'Code',
+  'Subject', 'College', 'Quota', 'allotment_text'
+];
 
   const tokens = s =>
     String(s ?? '')
