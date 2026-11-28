@@ -293,6 +293,16 @@ form.addEventListener('submit', event => {
   }
 
   render(search(query));
+
+  status.tabIndex = -1;
+  status.focus({ preventScroll: true });
+
+  status.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth',
+    block: 'start'
+  });
 });
 
 /* Reset search */
