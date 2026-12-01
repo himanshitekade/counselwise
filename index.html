@@ -4,111 +4,472 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CounselWise | Counselling Explorer</title>
-    <link rel="icon" href="counselwise-favicon.ico" type="image/x-icon">
+
+    <meta name="description"
+          content="Explore medical counselling selection lists by form number, college, subject, rank and quota.">
+
+    <!-- Purple Medical Book Favicon -->
+    <link rel="icon" type="image/svg+xml"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2349316F'/%3E%3Cpath d='M9 21 Q21 15 32 24 Q43 15 55 21 V51 Q43 45 32 54 Q21 45 9 51Z' fill='white'/%3E%3Cpath d='M32 24V54' stroke='%2349316F' stroke-width='2'/%3E%3Ccircle cx='32' cy='15' r='10' fill='%2349316F' stroke='white' stroke-width='2'/%3E%3Cpath d='M32 9V21 M26 15H38' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- Reusable SVG Icons -->
+    <svg xmlns="http://www.w3.org/2000/svg"
+         style="display:none" aria-hidden="true">
+
+        <symbol id="icon-search" viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="7"/>
+            <path d="m16 16 5 5"/>
+        </symbol>
+
+        <symbol id="icon-list" viewBox="0 0 24 24">
+            <path d="M8 5h13M8 12h13M8 19h13"/>
+            <path d="M3 5h1M3 12h1M3 19h1"/>
+        </symbol>
+
+        <symbol id="icon-grid" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="1"/>
+            <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+        </symbol>
+
+        <symbol id="icon-building" viewBox="0 0 24 24">
+            <path d="m2 8 10-6 10 6H2ZM3 21h18M5 18V10M10 18V10M14 18V10M19 18V10"/>
+        </symbol>
+
+        <symbol id="icon-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 11v6M12 7h.01"/>
+        </symbol>
+
+        <symbol id="icon-file" viewBox="0 0 24 24">
+            <path d="M5 2h9l5 5v15H5Z"/>
+            <path d="M14 2v6h5M8 12h8M8 16h8"/>
+        </symbol>
+
+        <symbol id="icon-reset" viewBox="0 0 24 24">
+            <path d="M20 8a9 9 0 1 0 1 8M20 3v5h-5"/>
+        </symbol>
+
+        <symbol id="icon-external" viewBox="0 0 24 24">
+            <path d="M14 3h7v7M21 3l-11 11"/>
+            <path d="M21 14v7H3V3h7"/>
+        </symbol>
+
+        <symbol id="icon-stethoscope" viewBox="0 0 24 24">
+            <path d="M4 3v6a6 6 0 0 0 12 0V3M2 3h4M14 3h4"/>
+            <path d="M10 15v3a4 4 0 0 0 8 0v-2"/>
+            <circle cx="18" cy="13" r="3"/>
+        </symbol>
+
+    </svg>
+
+
     <!-- Website Header -->
     <header class="site-header">
+
         <div class="header-inner">
 
-            <a class="brand" href="index.html">
-                <span class="brand-icon" aria-hidden="true">✦</span>
-                <span>CounselWise</span>
-            </a>
+            <div class="brand-group">
 
-            <span class="header-description">
-                Medical Counselling
-            </span>
+                <a href="index.html" class="brand">
+
+                    <!-- Medical Book Logo -->
+                    <svg class="brand-logo"
+                         viewBox="0 0 64 56"
+                         aria-hidden="true">
+
+                        <path d="M4 12 Q18 7 32 17
+                                 Q46 7 60 12
+                                 V47 Q46 42 32 52
+                                 Q18 42 4 47Z"
+                              fill="white"
+                              stroke="#49316F"
+                              stroke-width="2.5"/>
+
+                        <path d="M32 17V52"
+                              stroke="#49316F"
+                              stroke-width="2"/>
+
+                        <g fill="none"
+                           stroke="#9386A7"
+                           stroke-width="1.3">
+
+                            <path d="M10 23Q19 20 27 26"/>
+                            <path d="M10 29Q19 26 27 32"/>
+                            <path d="M10 35Q19 32 27 38"/>
+
+                            <path d="M37 26Q45 20 54 23"/>
+                            <path d="M37 32Q45 26 54 29"/>
+                            <path d="M37 38Q45 32 54 35"/>
+
+                        </g>
+
+                        <circle cx="32" cy="10" r="10"
+                                fill="#49316F"
+                                stroke="white"
+                                stroke-width="1.5"/>
+
+                        <path d="M32 4V16M26 10H38"
+                              stroke="white"
+                              stroke-width="2.5"
+                              stroke-linecap="round"/>
+
+                    </svg>
+
+                    <span class="brand-name">
+                        Counsel<span>Wise</span>
+                    </span>
+
+                </a>
+
+                <span class="brand-tagline">
+                    Your Medical Counselling Companion
+                </span>
+
+            </div>
+
+
+            <div class="header-description">
+
+                <svg class="icon" aria-hidden="true">
+                    <use href="#icon-stethoscope"/>
+                </svg>
+
+                <span>Medical Counselling</span>
+
+            </div>
 
         </div>
+
     </header>
 
 
-    <!-- Main Content -->
+    <!-- Main Website -->
     <main class="page-container">
 
-        <!-- Page Introduction -->
-        <section class="page-intro">
-
-            <p class="breadcrumb">
-                HOME / COUNSELLING EXPLORER
-            </p>
-
-            <h1>Counselling Explorer</h1>
-
-            <p class="page-description">
-                Find and compare information from medical
-                counselling selection lists.
-            </p>
-
-        </section>
-
-
-        <!-- Explorer Workspace -->
         <div class="workspace">
 
-            <!-- Left Sidebar -->
-            <aside class="sidebar" aria-labelledby="sidebar-title">
+            <!-- Sidebar -->
+            <aside class="sidebar">
 
-                <h2 id="sidebar-title" class="sidebar-heading">
-                    Explore
-                </h2>
+                <h2 class="sidebar-heading">Explore</h2>
 
-                <nav class="sidebar-nav" aria-label="Counselling sections">
+                <div class="heading-line"></div>
 
-                    <a
-                        class="nav-item active"
-                        href="#seat-allotment"
-                        aria-current="location"
-                    >
-                        <span class="nav-icon" aria-hidden="true">☷</span>
+                <nav class="sidebar-nav"
+                     aria-label="Counselling sections">
+
+                    <a class="nav-item active"
+                       href="#seat-allotment"
+                       aria-current="location">
+
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#icon-list"/>
+                        </svg>
+
                         <span>Seat Allotment</span>
+
                     </a>
 
-                    <div class="nav-item unavailable">
-                        <span class="nav-icon" aria-hidden="true">▦</span>
-                        <span>Seat Matrix</span>
-                        <span class="coming-soon">Soon</span>
-                    </div>
 
                     <div class="nav-item unavailable">
-                        <span class="nav-icon" aria-hidden="true">◇</span>
-                        <span>State Counselling</span>
+
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#icon-grid"/>
+                        </svg>
+
+                        <span>Seat Matrix</span>
+
                         <span class="coming-soon">Soon</span>
+
+                    </div>
+
+
+                    <div class="nav-item unavailable">
+
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#icon-building"/>
+                        </svg>
+
+                        <span>State Counselling</span>
+
+                        <span class="coming-soon">Soon</span>
+
                     </div>
 
                 </nav>
 
-                <p class="sidebar-note">
-                    Browse counselling information by type.
-                </p>
+
+                <!-- Quick Links -->
+                <div class="quick-links">
+
+                    <h3>Quick Links</h3>
+
+                    <a href="#about-list">
+
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#icon-info"/>
+                        </svg>
+
+                        About this list
+
+                    </a>
+
+                    <a href="https://medical2026.mahacet.org/NEET-PGM-2026/instructions-downloadFile/PGM-SelList_R2.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#icon-file"/>
+                        </svg>
+
+                        Original PDF
+
+                        <svg class="icon external-icon"
+                             aria-hidden="true">
+                            <use href="#icon-external"/>
+                        </svg>
+
+                    </a>
+
+                </div>
 
             </aside>
 
 
-            <!-- Right Content Area -->
+            <!-- Main Content Area -->
             <div class="content-area">
 
+                <!-- Page Introduction -->
+                <section class="page-intro">
+
+                    <div class="intro-content">
+
+                        <p class="breadcrumb">
+                            Medical Counselling
+                            <span>›</span>
+                            Seat Allotment
+                        </p>
+
+                        <h1>Counselling Explorer</h1>
+
+                        <div class="intro-line"></div>
+
+                        <p class="page-description">
+                            Find and compare information from medical
+                            counselling selection lists.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Medical Illustration -->
+                    <div class="hero-illustration"
+                         aria-hidden="true">
+
+                        <svg viewBox="0 0 400 190"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <!-- Background -->
+                            <ellipse cx="267" cy="99"
+                                     rx="125" ry="72"
+                                     fill="#EAE5F2"/>
+
+                            <ellipse cx="210" cy="174"
+                                     rx="175" ry="8"
+                                     fill="#DCD7E5"/>
+
+                            <!-- Plant -->
+                            <g stroke="#55775C"
+                               stroke-width="2.5"
+                               fill="none">
+
+                                <path d="M76 144Q65 90 75 34"/>
+                                <path d="M72 104L42 75"/>
+                                <path d="M73 91L102 57"/>
+                                <path d="M73 124L110 102"/>
+
+                            </g>
+
+                            <g fill="#658C69">
+
+                                <ellipse cx="69" cy="31"
+                                         rx="10" ry="24"
+                                         transform="rotate(-25 69 31)"/>
+
+                                <ellipse cx="40" cy="69"
+                                         rx="11" ry="24"
+                                         transform="rotate(-55 40 69)"/>
+
+                                <ellipse cx="104" cy="52"
+                                         rx="10" ry="24"
+                                         transform="rotate(42 104 52)"/>
+
+                                <ellipse cx="111" cy="99"
+                                         rx="10" ry="24"
+                                         transform="rotate(60 111 99)"/>
+
+                                <ellipse cx="43" cy="112"
+                                         rx="9" ry="21"
+                                         transform="rotate(-55 43 112)"/>
+
+                            </g>
+
+                            <path d="M48 140H101L92 173H57Z"
+                                  fill="#C39A79"/>
+
+                            <ellipse cx="74" cy="140"
+                                     rx="27" ry="5"
+                                     fill="#D7B395"/>
+
+                            <!-- Books -->
+                            <rect x="125" y="133"
+                                  width="174" height="35" rx="5"
+                                  fill="#49316F"/>
+
+                            <rect x="265" y="139"
+                                  width="32" height="23"
+                                  fill="#F5F1E9"/>
+
+                            <text x="195" y="155"
+                                  text-anchor="middle"
+                                  font-family="Times New Roman"
+                                  font-size="15"
+                                  fill="white">
+                                Counselling
+                            </text>
+
+                            <rect x="142" y="100"
+                                  width="153" height="31" rx="5"
+                                  fill="#28556A"/>
+
+                            <rect x="264" y="105"
+                                  width="29" height="21"
+                                  fill="#F5F1E9"/>
+
+                            <text x="204" y="120"
+                                  text-anchor="middle"
+                                  font-family="Times New Roman"
+                                  font-weight="bold"
+                                  font-size="16"
+                                  fill="white">
+                                NEET PG
+                            </text>
+
+                            <!-- Clipboard -->
+                            <g transform="rotate(-8 314 98)">
+
+                                <rect x="275" y="30"
+                                      width="90" height="137" rx="6"
+                                      fill="#49316F"/>
+
+                                <rect x="281" y="36"
+                                      width="78" height="125" rx="3"
+                                      fill="#FFFFFF"/>
+
+                                <rect x="299" y="24"
+                                      width="43" height="16" rx="4"
+                                      fill="#9DA9B4"/>
+
+                                <g stroke="#85939D"
+                                   stroke-width="1.4"
+                                   fill="none">
+
+                                    <rect x="289" y="53"
+                                          width="10" height="10"/>
+                                    <rect x="289" y="76"
+                                          width="10" height="10"/>
+                                    <rect x="289" y="99"
+                                          width="10" height="10"/>
+                                    <rect x="289" y="122"
+                                          width="10" height="10"/>
+
+                                    <path d="M306 58H350"/>
+                                    <path d="M306 81H350"/>
+                                    <path d="M306 104H350"/>
+                                    <path d="M306 127H350"/>
+
+                                </g>
+
+                                <g stroke="#658C69"
+                                   stroke-width="2"
+                                   fill="none">
+
+                                    <path d="m290 56 4 5 8-11"/>
+                                    <path d="m290 79 4 5 8-11"/>
+                                    <path d="m290 102 4 5 8-11"/>
+
+                                </g>
+
+                            </g>
+
+                            <!-- Stethoscope -->
+                            <path d="M274 49
+                                     C233 28 230 70 251 90
+                                     C272 110 291 85 289 55"
+                                  fill="none"
+                                  stroke="#244C60"
+                                  stroke-width="4.5"
+                                  stroke-linecap="round"/>
+
+                            <path d="M263 96
+                                     C256 126 280 142 305 135
+                                     C331 126 343 144 345 153"
+                                  fill="none"
+                                  stroke="#244C60"
+                                  stroke-width="4.5"
+                                  stroke-linecap="round"/>
+
+                            <circle cx="347" cy="157"
+                                    r="12"
+                                    fill="#A5BAC5"
+                                    stroke="#244C60"
+                                    stroke-width="3"/>
+
+                            <circle cx="347" cy="157"
+                                    r="6"
+                                    fill="#E5EEF1"/>
+
+                        </svg>
+
+                    </div>
+
+                </section>
+
+
                 <!-- Search Panel -->
-                <section
-                    class="panel search-panel"
-                    id="seat-allotment"
-                    aria-labelledby="search-title"
-                >
+                <section class="panel search-panel"
+                         id="seat-allotment"
+                         aria-labelledby="search-title">
 
                     <div class="panel-heading">
 
-                        <h2 id="search-title">
-                            Search seat allotments
-                        </h2>
+                        <div class="search-heading-icon">
 
-                        <p>
-                            Choose a selection list, then search within it.
-                        </p>
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#icon-search"/>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h2 id="search-title">
+                                Find your seat allotment
+                            </h2>
+
+                            <p>
+                                Choose a selection list and search
+                                for matching allotments.
+                            </p>
+
+                        </div>
 
                     </div>
 
@@ -116,64 +477,133 @@
                     <!-- Search Form -->
                     <form class="search-form">
 
-                        <!-- Selection List -->
-                        <div class="form-group">
+                        <div class="form-fields">
 
-                            <label for="selection-list">
-                                Selection list
-                            </label>
+                            <div class="form-group">
 
-                            <select
-                                id="selection-list"
-                                name="selection-list"
-                            >
-                                <option value="mh-neet-pg-2026-r2">
-                                    Maharashtra NEET PG 2026 · Round 2
-                                </option>
-                            </select>
+                                <label for="selection-list">
+                                    Selection list
+                                </label>
+
+                                <select id="selection-list"
+                                        name="selection-list">
+
+                                    <option value="mh-neet-pg-2026-r2">
+                                        Maharashtra NEET PG 2026 · Round 2
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="search">
+                                    Form number, college, subject,
+                                    rank, quota or allotment status
+                                </label>
+
+                                <div class="search-input-wrapper">
+
+                                    <svg class="icon"
+                                         aria-hidden="true">
+                                        <use href="#icon-search"/>
+                                    </svg>
+
+                                    <input type="search"
+                                           id="search"
+                                           name="search"
+                                           placeholder="e.g. Form Number, Medicine or GSMC Mumbai"
+                                           aria-describedby="search-help">
+
+                                </div>
+
+                            </div>
 
                         </div>
 
 
-                        <!-- Search Field -->
-                        <div class="form-group">
-
-                            <label for="search">
-                                College, subject or quota
-                            </label>
-
-                            <input
-                                type="search"
-                                id="search"
-                                name="search"
-                                placeholder="e.g. GMC Nagpur or Radiology"
-                                aria-describedby="search-help"
-                            >
-
-                            <p id="search-help" class="field-help">
-                                Loading selection-list data...
-                            </p>
-
-                        </div>
+                        <p id="search-help" class="field-help">
+                            Loading selection-list data...
+                        </p>
 
 
-                        <!-- Form Actions -->
-                        <div class="form-actions">
+                        <div class="search-actions">
 
-                            <button
-                                type="reset"
-                                class="clear-button"
-                            >
-                                Clear filters
-                            </button>
+                            <!-- Popular Searches -->
+                            <div class="popular-searches">
 
-                            <button
-                                type="submit"
-                                class="primary-button"
-                                disabled
-                            >
-                                Search allotments
-                            </button>
+                                <span class="popular-label">
+                                    Popular searches:
+                                </span>
+
+                                <button type="button"
+                                        class="search-chip"
+                                        data-search="GMC Nagpur">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-search"/>
+                                    </svg>
+                                    GMC Nagpur
+                                </button>
+
+                                <button type="button"
+                                        class="search-chip"
+                                        data-search="Radiology">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-search"/>
+                                    </svg>
+                                    Radiology
+                                </button>
+
+                                <button type="button"
+                                        class="search-chip"
+                                        data-search="Medicine">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-search"/>
+                                    </svg>
+                                    Medicine
+                                </button>
+
+                                <button type="button"
+                                        class="search-chip"
+                                        data-search="OPEN">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-search"/>
+                                    </svg>
+                                    OPEN
+                                </button>
+
+                            </div>
+
+
+                            <!-- Search Buttons -->
+                            <div class="form-actions">
+
+                                <button type="reset"
+                                        class="clear-button">
+
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-reset"/>
+                                    </svg>
+
+                                    Clear filters
+
+                                </button>
+
+                                <button type="submit"
+                                        class="primary-button"
+                                        disabled>
+
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#icon-search"/>
+                                    </svg>
+
+                                    Search allotments
+
+                                </button>
+
+                            </div>
 
                         </div>
 
@@ -181,28 +611,36 @@
 
 
                     <!-- Source Information -->
-                    <div class="source-note">
+                    <div class="source-note" id="about-list">
 
-                        <span class="source-icon" aria-hidden="true">
-                            ⓘ
-                        </span>
+                        <svg class="icon source-icon"
+                             aria-hidden="true">
+                            <use href="#icon-info"/>
+                        </svg>
 
                         <div>
 
                             <h3>About this list</h3>
 
                             <p>
-                                Provisional selection list. Please check
-                                the official counselling notice before
-                                making admission decisions.
+                                Unofficial, unverified search aid based
+                                on the provisional selection list.
+                                Please check the official counselling
+                                notice before making admission decisions.
                             </p>
-                            <p>
-                                <a href="https://medical2026.mahacet.org/NEET-PGM-2026/instructions-downloadFile/PGM-SelList_R2.pdf"
-                                   target="_blank"
-                                   rel="noopener">
-                                    View original PDF
-                                </a>
-                            </p>
+
+                            <a class="source-link"
+                               href="https://medical2026.mahacet.org/NEET-PGM-2026/instructions-downloadFile/PGM-SelList_R2.pdf"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                View original PDF
+
+                                <svg class="icon" aria-hidden="true">
+                                    <use href="#icon-external"/>
+                                </svg>
+
+                            </a>
 
                         </div>
 
@@ -211,11 +649,10 @@
                 </section>
 
 
-                <!-- Results Section -->
-                <section
-                    class="results-section"
-                    aria-labelledby="results-title"
-                >
+                <!-- Results -->
+                <section class="results-section"
+                         id="selection-results"
+                         aria-labelledby="results-title">
 
                     <div class="results-heading">
 
@@ -223,26 +660,22 @@
                             Selection results
                         </h2>
 
-                        <span
-                            class="results-status"
-                            role="status"
-                            aria-live="polite"
-                        >
+                        <span class="results-status"
+                              role="status"
+                              aria-live="polite">
                             No search yet
                         </span>
 
                     </div>
 
 
-                    <!-- Search Results Output -->
-                    <div
-                        class="panel empty-state"
-                        id="results-output"
-                    >
+                    <div class="panel empty-state"
+                         id="results-output">
 
-                        <span class="empty-icon" aria-hidden="true">
-                            ▤
-                        </span>
+                        <svg class="icon empty-icon"
+                             aria-hidden="true">
+                            <use href="#icon-list"/>
+                        </svg>
 
                         <h3>Your results will appear here</h3>
 
@@ -266,17 +699,46 @@
     <footer class="site-footer">
 
         <p>
-            CounselWise · Counselling information explorer
+            CounselWise · Medical Counselling Information Explorer
         </p>
 
     </footer>
 
 
-    <!-- CounselWise Search Module -->
+    <!-- Existing Search Functionality -->
     <script src="review/counselwise-search.js"></script>
 
-    <!-- CounselWise Website Integration -->
     <script src="counselwise-app.js"></script>
+
+
+    <!-- Popular Search Buttons -->
+    <script>
+
+        document.querySelectorAll(".search-chip").forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const searchInput = document.getElementById("search");
+                const searchForm = document.querySelector(".search-form");
+                const submitButton = searchForm.querySelector('[type="submit"]');
+
+                searchInput.value = button.dataset.search;
+
+                searchInput.dispatchEvent(
+                    new Event("input", { bubbles: true })
+                );
+
+                if (!submitButton.disabled) {
+                    searchForm.requestSubmit(submitButton);
+                } else {
+                    searchInput.focus();
+                }
+
+            });
+
+        });
+
+    </script>
 
 </body>
 </html>
