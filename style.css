@@ -2,7 +2,7 @@
 /* ==================================================
    COUNSELWISE
    Medical Counselling Explorer
-   Final Refined Purple Theme
+   Dark Purple Gradient Theme
    ================================================== */
 
 
@@ -12,25 +12,25 @@
 
 :root {
 
-    --page-bg: #F7F6FA;
+    --page-bg: #190B30;
     --surface: #FFFFFF;
-    --sidebar-bg: #EFEDF4;
-    --soft-bg: #F4F1F8;
+    --sidebar-bg: #390D54;
+    --soft-bg: #F5EDF8;
 
-    --heading: #24163F;
+    --heading: #241032;
     --text: #352E40;
     --muted: #625B6B;
 
-    --primary: #49316F;
-    --primary-hover: #382354;
-    --purple-dark: #382354;
-    --accent: #684A91;
-    --accent-soft: #EBE5F3;
+    --primary: #790D96;
+    --primary-hover: #570B70;
+    --purple-dark: #570B70;
+    --accent: #8B36A4;
+    --accent-soft: #F1E6F5;
 
-    --blue: #49316F;
+    --blue: #790D96;
 
-    --border: #E0DCE7;
-    --strong-border: #CFC8D9;
+    --border: #E5D7EB;
+    --strong-border: #D6C1DF;
 
     --radius: 10px;
 
@@ -64,7 +64,8 @@ body {
     line-height: 1.45;
 
     color: var(--text);
-    background: var(--page-bg);
+    background: linear-gradient(125deg, #190B30 0%, #390D54 42%, #65147F 76%, #A32CB9 100%);
+    background-attachment: fixed;
 }
 
 h1,
@@ -258,12 +259,13 @@ button:disabled {
 .sidebar {
     padding: 22px 16px;
 
-    background: var(--sidebar-bg);
+    background: linear-gradient(160deg, #390D54, #190B30);
 
     border: 1px solid var(--border);
     border-radius: var(--radius);
 
     align-self: stretch;
+    border-color: rgba(255, 255, 255, 0.20);
 }
 
 .sidebar-heading {
@@ -272,6 +274,7 @@ button:disabled {
     font-size: 24px;
     font-weight: 700;
     line-height: 1.2;
+    color: #FFFFFF;
 }
 
 .heading-line {
@@ -280,7 +283,7 @@ button:disabled {
 
     margin: 12px 0 20px 5px;
 
-    background: var(--primary);
+    background: #D69AE7;
 
     border-radius: 2px;
 }
@@ -302,7 +305,7 @@ button:disabled {
     border: 1px solid transparent;
     border-radius: 7px;
 
-    color: var(--text);
+    color: #F5EAF9;
     text-decoration: none;
 
     font-size: 16px;
@@ -315,7 +318,7 @@ button:disabled {
 
 .nav-item.active {
     color: #FFFFFF;
-    background: var(--primary);
+    background: linear-gradient(110deg, #790D96, #65147F);
 
     font-weight: 700;
 }
@@ -325,18 +328,18 @@ button:disabled {
 }
 
 .nav-item.unavailable {
-    color: var(--muted);
+    color: #E2CDEB;
 }
 
 .coming-soon {
     margin-left: auto;
     padding: 3px 8px;
 
-    background: #E3DFEB;
+    background: #E9D8F0;
 
     border-radius: 20px;
 
-    color: #514361;
+    color: #542366;
 
     font-size: 11px;
     white-space: nowrap;
@@ -351,13 +354,14 @@ button:disabled {
     margin-top: 24px;
     padding: 22px 5px 0;
 
-    border-top: 1px solid var(--strong-border);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .quick-links h3 {
     margin-bottom: 13px;
 
     font-size: 20px;
+    color: #FFFFFF;
 }
 
 .quick-links a {
@@ -369,22 +373,22 @@ button:disabled {
 
     border-radius: 5px;
 
-    color: var(--text);
+    color: #F5EAF9;
     text-decoration: none;
 
     font-size: 16px;
 }
 
 .quick-links a:hover {
-    color: var(--primary);
-    background: var(--accent-soft);
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.12);
 }
 
 .quick-links .icon {
     width: 17px;
     height: 17px;
 
-    color: var(--primary);
+    color: #E5B8F3;
 }
 
 .quick-links .external-icon {
@@ -423,13 +427,13 @@ button:disabled {
     flex-wrap: wrap;
     gap: 8px;
 
-    color: var(--muted);
+    color: #F5EAF9;
 
     font-size: 13px;
 }
 
 .breadcrumb span {
-    color: var(--accent);
+    color: #E5B8F3;
 }
 
 .page-intro h1 {
@@ -438,6 +442,7 @@ button:disabled {
     font-weight: 700;
 
     letter-spacing: -0.4px;
+    color: #FFFFFF;
 }
 
 .intro-line {
@@ -446,18 +451,22 @@ button:disabled {
 
     margin: 14px 0 12px;
 
-    background: var(--primary);
+    background: #E5B8F3;
 
     border-radius: 2px;
 }
 
 .page-description {
-    color: var(--text);
+    color: #F5EAF9;
 
     font-size: 17px;
     line-height: 1.5;
 }
 
+
+.breadcrumb a {
+    color: #F5EAF9;
+}
 
 /* Medical Illustration */
 
@@ -465,6 +474,7 @@ button:disabled {
     width: clamp(180px, 22vw, 290px);
 
     flex-shrink: 0;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
 }
 
 .hero-illustration svg {
@@ -734,6 +744,7 @@ button:disabled {
     font-weight: 700;
 
     white-space: nowrap;
+    background: linear-gradient(110deg, #790D96, #65147F);
 }
 
 .clear-button .icon,
@@ -860,6 +871,7 @@ button:disabled {
 .results-heading h2 {
     font-size: 23px;
     line-height: 1.25;
+    color: #FFFFFF;
 }
 
 .results-status {
@@ -889,6 +901,8 @@ button:disabled {
     padding: 20px;
 
     text-align: center;
+    background: var(--surface);
+    border-radius: var(--radius);
 }
 
 .empty-icon {
@@ -1061,7 +1075,7 @@ button:disabled {
 }
 
 .results-table tbody tr:nth-child(even) {
-    background: #FAF9FC;
+    background: #FCF8FD;
 }
 
 .results-table tbody tr:hover {
